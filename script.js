@@ -1,14 +1,4 @@
-function calculateRisk(s) {
-  let absenceRisk = s.absence;
-  let homeworkRisk = 100 - s.homework;
-  let scoreRisk = 100 - s.score;
-
-  let risk = (absenceRisk * 0.4) +
-             (homeworkRisk * 0.3) +
-             (scoreRisk * 0.3);
-
-  return Math.round(risk);
-}
+const TOTAL_DAYS = 30;
 
 function getRiskLevel(risk) {
   if (risk >= 70) return "🔴 เสี่ยงสูง";
@@ -37,13 +27,14 @@ function uploadCSV() {
     for (let i = 1; i < rows.length; i++) {
       let cols = rows[i].split(",");
 
-      if (cols.length < 4) continue;
+      if (cols.length < 5) continue;
 
       let student = {
         name: cols[0],
         absence: Number(cols[1]),
-        homework: Number(cols[2]),
-        score: Number(cols[3])
+        homeworkDone: Number(cols[2]),
+        homeworkTotal: Number(cols[3]),
+        score: Number(cols[4])
       };
 
       students.push(student);
@@ -57,6 +48,9 @@ function uploadCSV() {
 
   reader.readAsText(file);
 }
+
+  reader.readAsText(file);
+
 
 function render() {
   let list = document.getElementById("student-list");
@@ -73,8 +67,8 @@ function render() {
     list.innerHTML += `
       <div class="card ${riskClass}">
         <b>${index + 1}. ${s.name}</b><br>
-        ขาด: ${s.absence}% |
-        งาน: ${s.homework}% |
+        ขาด: ${s.absence}/30 |
+        งาน: ${s.homeworkDone}/${s.homeworkTotal} |
         คะแนน: ${s.score}<br>
         👉 ความเสี่ยง: ${risk}% (${level})
       </div>
@@ -105,11 +99,11 @@ function renderRiskStudents() {
 function getAdvice(s) {
   let advice = [];
 
-  if (s.absence > 15) {
+  if ((s.absence / TOTAL_DAYS) > 0.15) {
     advice.push("ควรติดตามการเข้าเรียน");
   }
 
-  if (s.homework < 60) {
+  if ((s.homeworkDone / s.homeworkTotal) < 0.6){
     advice.push("ควรติดตามการส่งงาน");
   }
 
@@ -172,11 +166,11 @@ function renderChart() {
 function getReason(s) {
   let reasons = [];
 
-  if (s.absence > 15) {
+  if ((s.absence / TOTAL_DAYS) > 0.15){
     reasons.push("ขาดเรียนบ่อย");
   }
 
-  if (s.homework < 60) {
+if ((s.homeworkDone / s.homeworkTotal) < 0.6){
     reasons.push("ส่งงานน้อย");
   }
 
@@ -189,4 +183,18 @@ function getReason(s) {
   }
 
   return reasons.join(" + ");
+}
+function calculateRisk(s) {
+  let absencePercent = (s.absence / TOTAL_DAYS) * 100;
+  let homeworkPercent = (s.homeworkDone / s.homeworkTotal) * 100;
+
+  let absenceRisk = absencePercent;
+  let homeworkRisk = 100 - homeworkPercent;
+  let scoreRisk = 100 - s.score;
+
+  let risk = (absenceRisk * 0.4) +
+             (homeworkRisk * 0.3) +
+             (scoreRisk * 0.3);
+
+  return Math.round(risk);
 }
