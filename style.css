@@ -1,0 +1,48 @@
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  text-align: center;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+h2 {
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  margin: 10px auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.risk-high {
+  border-left: 5px solid red;
+}
+
+.risk-medium {
+  border-left: 5px solid orange;
+}
+
+.risk-low {
+  border-left: 5px solid green;
+}
+#riskChart {
+  max-width: 300px;
+  margin: 20px auto;
+}
